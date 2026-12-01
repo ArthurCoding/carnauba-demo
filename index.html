@@ -11,9 +11,9 @@
    PICTURE: o vídeo do percurso, grande, logo no topo; depois o carrossel de páginas.
    COLOUR/TYPE: paleta do próprio site (floresta, papel, argila, sálvia); Instrument Serif + DM Sans do site.
    LAYOUT: faixa floresta com vídeo e capítulos; faixa papel com carrossel; faixa sálvia com o que foi observado. */
-@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(instrument-serif-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";src:url(dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{color-scheme:light dark;
  --paper:light-dark(#f6f1e7,#171c18);--paper2:light-dark(#fbf7ee,#1f2620);--ink:light-dark(#252c23,#ece6d8);--muted:light-dark(#50584b,#b5b09f);
  --forest:#1d3226;--forest2:#243b2c;--clay:light-dark(#93472f,#e09a7c);--sage:light-dark(#dce4ca,#26301f);--line:light-dark(#d6cbb6,#3a4237);--leaf:#b9ce99}
@@ -156,7 +156,7 @@ function renderRail(){
  rail.innerHTML = PAGES.map(([id,path,name,desc],i)=>`
   <article class="slide" aria-label="${name}, ${i+1} de ${PAGES.length}">
    <div class="frame"><div class="bar"><i></i><i></i><i></i><code>carnauba${path}</code></div>
-    <div class="view"><img src="shots/${size}-${id}.jpg" alt="Captura da página ${name} em ${size === 'celular' ? 'celular' : 'desktop'}" loading="${i<2?'eager':'lazy'}"></div></div>
+    <div class="view"><img src="${size}-${id}.jpg" alt="Captura da página ${name} em ${size === 'celular' ? 'celular' : 'desktop'}" loading="${i<2?'eager':'lazy'}"></div></div>
    <div class="note"><h3>${name}</h3><p class="path">${path}</p><p>${desc}</p></div>
   </article>`).join('');
  dots.innerHTML = PAGES.map(([,,name],i)=>`<button type="button" data-i="${i}">${name}</button>`).join('');

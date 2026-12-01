@@ -30,7 +30,7 @@ h1 em{font-style:italic;color:var(--leaf)}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#b9c4ae}
 .meta b{color:#f6f1e7;font-weight:600}
 .stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:28px;align-items:start}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid currentColor;border-radius:999px;padding:3px;gap:3px}
+.seg{display:inline-flex;border:1px solid currentColor;border-radius:999px;padding:3px;gap:3px}
 .seg button{font:600 15px "DM Sans",sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;color:inherit;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--leaf);color:#1d3226}
 .seg button:focus-visible,.ch button:focus-visible,.nav button:focus-visible,.dots button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
@@ -65,6 +65,9 @@ h1 em{font-style:italic;color:var(--leaf)}
 .dots{display:flex;flex-wrap:wrap;gap:6px}
 .dots button{font:13px "DM Sans",sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
 .dots button[aria-current=true]{background:var(--forest2);color:#f6f1e7;border-color:var(--forest2)}
+.seg small{font:inherit;opacity:.8}
+.seg-light{color:var(--ink)}
+@media(max-width:600px){.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);width:100%;border-radius:14px}.seg button{padding:10px 4px;font-size:14px;border-radius:10px}.seg small{display:none}}
 @media(max-width:900px){.stage{grid-template-columns:1fr}.slide{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
 </style>
@@ -76,7 +79,7 @@ h1 em{font-style:italic;color:var(--leaf)}
   <p class="lede">Percurso gravado no navegador: navegação, animações e as páginas do site no desktop e no celular.</p>
   <div class="stage">
    <div>
-    <div class="seg" role="group" aria-label="Vídeo"><button type="button" data-v="desktop" aria-pressed="true">Desktop · 50 s</button><button type="button" data-v="celular" aria-pressed="false">Celular · 30 s</button><button type="button" data-v="animacoes" aria-pressed="false">Animações · 74 s</button></div>
+    <div class="seg" role="group" aria-label="Vídeo"><button type="button" data-v="desktop" aria-pressed="true">Desktop<small> · 50 s</small></button><button type="button" data-v="celular" aria-pressed="false">Celular<small> · 30 s</small></button><button type="button" data-v="animacoes" aria-pressed="false">Animações<small> · 74 s</small></button></div>
     <div class="player" id="player" style="margin-top:14px"><video id="vid" controls playsinline preload="metadata" poster="poster-desktop.jpg" src="vd.mp4"></video></div>
    </div>
    <div>
@@ -92,7 +95,7 @@ h1 em{font-style:italic;color:var(--leaf)}
  <div class="wrap">
   <div class="head">
    <div><h2>Página por página</h2><p>Capturas de página inteira. Role dentro da moldura para ver a página até o rodapé, e use as setas ou ← → para trocar de página.</p></div>
-   <div class="seg" role="group" aria-label="Tamanho de tela" style="color:var(--forest2)"><button type="button" data-s="desktop" aria-pressed="true">Desktop 1366 px</button><button type="button" data-s="celular" aria-pressed="false">Celular 390 px</button></div>
+   <div class="seg seg-light" role="group" aria-label="Tamanho de tela"><button type="button" data-s="desktop" aria-pressed="true">Desktop 1366 px</button><button type="button" data-s="celular" aria-pressed="false">Celular 390 px</button></div>
   </div>
   <div class="rail" id="rail" tabindex="0" aria-label="Carrossel de páginas"></div>
   <div class="ctl">

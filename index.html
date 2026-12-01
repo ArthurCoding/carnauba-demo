@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carnaúba no navegador</title>
+<meta name="robots" content="noindex">
+<style>
+/* VOICE: relatório de estado calmo, para Arthur e Lauro decidirem o próximo passo.
+   IDEA: a vitrine da própria editora — o site exibido como numa mesa de revisão.
+   PICTURE: o vídeo do percurso, grande, logo no topo; depois o carrossel de páginas.
+   COLOUR/TYPE: paleta do próprio site (floresta, papel, argila, sálvia); Instrument Serif + DM Sans do site.
+   LAYOUT: faixa floresta com vídeo e capítulos; faixa papel com carrossel; faixa sálvia com o que foi observado. */
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Serif";font-style:italic;src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";src:url(fonts/dm-sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+:root{color-scheme:light dark;
+ --paper:light-dark(#f6f1e7,#171c18);--paper2:light-dark(#fbf7ee,#1f2620);--ink:light-dark(#252c23,#ece6d8);--muted:light-dark(#50584b,#b5b09f);
+ --forest:#1d3226;--forest2:#243b2c;--clay:light-dark(#93472f,#e09a7c);--sage:light-dark(#dce4ca,#26301f);--line:light-dark(#d6cbb6,#3a4237);--leaf:#b9ce99}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}
+h1 em{font-style:italic;color:var(--leaf)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--forest);color:#f6f1e7}
+.top p.lede{color:#d9dccb;max-width:62ch;margin:12px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#b9c4ae}
+.meta b{color:#f6f1e7;font-weight:600}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin-top:28px;align-items:start}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid currentColor;border-radius:999px;padding:3px;gap:3px}
+.seg button{font:600 15px "DM Sans",sans-serif;border:0;border-radius:999px;padding:10px 18px;min-height:44px;background:transparent;color:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--leaf);color:#1d3226}
+.seg button:focus-visible,.ch button:focus-visible,.nav button:focus-visible,.dots button:focus-visible{outline:3px solid var(--clay);outline-offset:2px}
+.player{background:#0f1a13;border-radius:14px;overflow:hidden;display:grid;place-items:center;box-shadow:0 20px 50px -20px #000a}
+.player video{display:block;width:100%;max-height:72vh;background:#0f1a13}
+.player.mob video{width:auto;max-width:100%;height:min(72vh,640px)}
+.ch{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid #ffffff22}
+.ch button{display:flex;gap:12px;width:100%;text-align:left;font:15px/1.35 "DM Sans",sans-serif;color:#e8e6da;background:none;border:0;border-bottom:1px solid #ffffff22;padding:10px 4px;min-height:44px;cursor:pointer}
+.ch button span{font-variant-numeric:tabular-nums;color:var(--leaf);white-space:nowrap;width:3.2em;flex:none}
+.ch button.on{background:#ffffff12}
+.ch button.on span{color:#fff}
+.hint{font-size:13px;color:#b9c4ae;margin:10px 0 0}
+.head{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.head p{margin:8px 0 0;color:var(--muted);max-width:60ch}
+.rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:10px;scrollbar-width:thin}
+.slide{flex:0 0 100%;scroll-snap-align:center;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;align-items:start}
+.frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper2);box-shadow:0 18px 40px -26px #0007}
+.bar{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.bar code{background:var(--paper);border-radius:6px;padding:2px 10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:13px "DM Sans",sans-serif}
+.view{height:min(66vh,620px);overflow-y:auto;overscroll-behavior:contain;background:#f6f1e7}
+.view img{display:block;width:100%;height:auto}
+.mobile .frame{width:min(100%,360px);margin:0 auto;border-radius:28px;border-width:8px;border-color:#222b24}
+.mobile .view{height:min(66vh,640px)}
+.note h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28px;margin:0 0 6px;line-height:1.1}
+.note p{margin:0 0 10px;color:var(--muted)}
+.note .path{font-size:14px;color:var(--clay)}
+.ctl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.nav button{font:600 15px "DM Sans",sans-serif;min-height:44px;min-width:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--paper2);color:var(--ink);cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+.count{font-variant-numeric:tabular-nums;color:var(--muted);font-size:15px}
+.dots{display:flex;flex-wrap:wrap;gap:6px}
+.dots button{font:13px "DM Sans",sans-serif;border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:6px 12px;min-height:36px;cursor:pointer}
+.dots button[aria-current=true]{background:var(--forest2);color:#f6f1e7;border-color:var(--forest2)}
+@media(max-width:900px){.stage{grid-template-columns:1fr}.slide{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.rail{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band top">
+ <div class="wrap">
+  <h1>Carnaúba Editora, <em>como o site se comporta hoje</em></h1>
+  <p class="lede">Percurso gravado no navegador: navegação, animações e as páginas do site no desktop e no celular.</p>
+  <div class="stage">
+   <div>
+    <div class="seg" role="group" aria-label="Vídeo"><button type="button" data-v="desktop" aria-pressed="true">Desktop · 50 s</button><button type="button" data-v="celular" aria-pressed="false">Celular · 30 s</button><button type="button" data-v="animacoes" aria-pressed="false">Animações · 74 s</button></div>
+    <div class="player" id="player" style="margin-top:14px"><video id="vid" controls playsinline preload="metadata" poster="poster-desktop.jpg" src="vd.mp4"></video></div>
+   </div>
+   <div>
+    <ol class="ch" id="chapters" aria-label="Capítulos do vídeo"></ol>
+    <p class="hint">Clique num capítulo para pular. Os vídeos têm trilha sonora leve. O círculo verde e a legenda só aparecem na gravação.</p>
+   </div>
+  </div>
+ </div>
+</header>
+
+<main>
+<section class="band">
+ <div class="wrap">
+  <div class="head">
+   <div><h2>Página por página</h2><p>Capturas de página inteira. Role dentro da moldura para ver a página até o rodapé, e use as setas ou ← → para trocar de página.</p></div>
+   <div class="seg" role="group" aria-label="Tamanho de tela" style="color:var(--forest2)"><button type="button" data-s="desktop" aria-pressed="true">Desktop 1366 px</button><button type="button" data-s="celular" aria-pressed="false">Celular 390 px</button></div>
+  </div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Carrossel de páginas"></div>
+  <div class="ctl">
+   <div class="nav"><button type="button" id="prev" aria-label="Página anterior">←</button> <button type="button" id="next" aria-label="Próxima página">→</button></div>
+   <span class="count" id="count" aria-live="polite"></span>
+   <div class="dots" id="dots"></div>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<script>
+{
+const CAP = {
+ desktop:[[0.6, "Início: abertura e apresentação"], [9.4, "Menu → Acervo"], [11.8, "Acervo: estante de formatos e filtros"], [16.3, "Filtro “Teses”"], [19.8, "Filtro “Poesia”"], [24.3, "Menu → Serviços"], [28.7, "Menu → Caderno"], [32.0, "Abrindo um artigo do Caderno"], [37.8, "Menu → Sobre"], [42.3, "Menu → Contato"], [46.8, "Fim do percurso"]],
+ animacoes:[[0.1,"Entrada do título e abertura da carnaúba"],[6.4,"A carnaúba reage ao ponteiro"],[15.2,"Soprar as folhas: rajada de vento"],[21.6,"Rolagem: blocos aparecem e imagens se expandem"],[27.9,"Zoom suave ao passar o mouse"],[41.0,"Estante do acervo vira as capas"],[53.7,"Filtros entram com animação"],[61.7,"Painéis de serviços abrem com transição"]],
+ celular:[[0.6, "Início no celular"], [9.2, "Abrindo o menu"], [12.0, "Menu → Acervo"], [16.6, "Estante de formatos"], [19.7, "Filtro “Contos”"], [22.8, "Menu → Contato"]]
+};
+const PAGES = [
+ ["inicio","/","Início","Abertura animada com a carnaúba interativa, chamados para acervo e serviços, frentes editoriais e destaques do Caderno."],
+ ["sobre","/sobre/","Sobre","Apresentação da editora."],
+ ["acervo","/acervo/","Acervo","Estante de formatos com anterior e próximo, e filtros por formato."],
+ ["acervo-academico","/acervo/academico/","Acervo · Acadêmico","Teses, dissertações e relatos docentes."],
+ ["acervo-literatura","/acervo/literatura/","Acervo · Literatura","Contos, poesia e crônicas."],
+ ["servicos","/servicos/","Serviços","Preparação de texto, revisão, diagramação e impressão sob demanda, em painéis que abrem e fecham."],
+ ["caderno","/caderno/","Caderno","Lista de textos com filtros por tipo: lançamentos, eventos e artigos."],
+ ["artigo","/caderno/da-pesquisa-ao-livro/","Artigo do Caderno","Página de leitura de um texto."],
+ ["contato","/contato/","Contato","E-mail e Instagram da editora, com o caminho para os serviços."],
+ ["obra","/obra/?livro=…","Ficha de obra","Ficha individual de cada obra, com DOI e licença quando cadastradas."]
+];
+const $ = id => document.getElementById(id);
+const vid = $('vid'), player = $('player'), chList = $('chapters');
+let mode = 'desktop', size = 'desktop', idx = 0;
+const fmt = t => Math.floor(t/60) + ':' + String(Math.floor(t%60)).padStart(2,'0');
+
+function renderCh(){
+ chList.innerHTML = CAP[mode].map(([t,l],i)=>`<li><button type="button" data-t="${t}"><span>${fmt(t)}</span>${l}</button></li>`).join('');
+}
+function markCh(){
+ const t = vid.currentTime; const items = [...chList.querySelectorAll('button')];
+ let on = 0; CAP[mode].forEach(([s],i)=>{ if (t >= s - 0.2) on = i; });
+ items.forEach((b,i)=>b.classList.toggle('on', i===on));
+}
+chList.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+ const t = +b.dataset.t; const seek = () => { vid.currentTime = t; vid.play().catch(()=>{}); };
+ if (vid.readyState >= 1) seek(); else vid.addEventListener('loadedmetadata', seek, {once:true}); });
+vid.addEventListener('timeupdate', markCh);
+document.querySelectorAll('[data-v]').forEach(b => b.addEventListener('click', () => {
+ mode = b.dataset.v;
+ document.querySelectorAll('[data-v]').forEach(x => x.setAttribute('aria-pressed', x === b));
+ const F = {desktop:['vd.mp4','poster-desktop.jpg'], celular:['vm.mp4','poster-celular.jpg'], animacoes:['va.mp4','poster-animacoes.jpg']}[mode];
+ vid.poster = F[1]; vid.src = F[0];
+ player.classList.toggle('mob', mode === 'celular');
+ renderCh(); markCh();
+}));
+
+const rail = $('rail'), dots = $('dots');
+function renderRail(){
+ rail.className = 'rail' + (size === 'celular' ? ' mobile' : '');
+ rail.innerHTML = PAGES.map(([id,path,name,desc],i)=>`
+  <article class="slide" aria-label="${name}, ${i+1} de ${PAGES.length}">
+   <div class="frame"><div class="bar"><i></i><i></i><i></i><code>carnauba${path}</code></div>
+    <div class="view"><img src="shots/${size}-${id}.jpg" alt="Captura da página ${name} em ${size === 'celular' ? 'celular' : 'desktop'}" loading="${i<2?'eager':'lazy'}"></div></div>
+   <div class="note"><h3>${name}</h3><p class="path">${path}</p><p>${desc}</p></div>
+  </article>`).join('');
+ dots.innerHTML = PAGES.map(([,,name],i)=>`<button type="button" data-i="${i}">${name}</button>`).join('');
+ rail.scrollLeft = 0; idx = 0; sync();
+}
+function go(i){ idx = Math.max(0, Math.min(PAGES.length-1, i)); rail.children[idx].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'nearest', inline:'center'}); sync(); }
+function sync(){
+ $('count').textContent = (idx+1) + ' de ' + PAGES.length;
+ $('prev').disabled = idx === 0; $('next').disabled = idx === PAGES.length-1;
+ dots.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current', i===idx));
+}
+let tmr; rail.addEventListener('scroll', () => { clearTimeout(tmr); tmr = setTimeout(() => { const w = rail.clientWidth; const i = Math.round(rail.scrollLeft / (w + 20)); if (i !== idx){ idx = i; sync(); } }, 80); }, {passive:true});
+$('prev').addEventListener('click', () => go(idx-1));
+$('next').addEventListener('click', () => go(idx+1));
+dots.addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(+b.dataset.i); });
+rail.addEventListener('keydown', e => { if (e.key === 'ArrowLeft'){ e.preventDefault(); go(idx-1); } if (e.key === 'ArrowRight'){ e.preventDefault(); go(idx+1); } });
+document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => {
+ size = b.dataset.s; document.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderRail();
+}));
+renderCh(); renderRail();
+}
+</script>
+</body>
+</html>
